@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Donate | SHaGS Organization</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family: Arial, sans-serif; background:#f4f6f9; }
+    header { background:#3498db; color:white; padding:15px; text-align:center; }
+    header h1 { margin:0; font-size:24px; }
+    .container { max-width:900px; margin:auto; padding:20px; }
+
+    h2 { color:#333; text-align:center; margin-bottom:10px; }
+    p { text-align:center; color:#555; }
+
+    .donation-buttons { display:flex; flex-wrap:wrap; justify-content:center; margin-top:20px; }
+    .donation-buttons button {
+      padding:14px 22px; margin:10px;
+      border:none; border-radius:8px;
+      color:white; font-size:16px; cursor:pointer;
+      width:200px; transition:0.3s;
+    }
+    button.mpesa { background:green; }
+    button.tigopesa { background:orange; }
+    button.airtel { background:red; }
+    button.bank { background:#2c3e50; }
+    button.paypal { background:#003087; }
+    button:hover { opacity:0.8; }
+
+    footer { background:#3498db; color:white; text-align:center; padding:15px; margin-top:40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Support SHaGS Organization</h1>
+  </header>
+
+  <div class="container">
+    <h2>Make a Donation</h2>
+    <p>Your donation helps us promote education, health, tourism and environment projects in Tanzania.</p>
+
+    <div class="donation-buttons">
+      <a href="tel:*150*00#"><button class="mpesa">Donate via M-Pesa</button></a>
+      <a href="tel:*150*01#"><button class="tigopesa">Donate via TigoPesa</button></a>
+      <a href="tel:*150*02#"><button class="airtel">Donate via AirtelMoney</button></a>
+      <button class="bank" onclick="alert('Bank: CRDB Bank\nAccount: 123456789\nName: SHaGS Organization');">Bank Transfer</button>
+      <a href="https://paypal.me/yourpaypal" target="_blank"><button class="paypal">Donate with PayPal</button></a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 SHaGS Organization. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
+

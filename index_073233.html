@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Study Hard and Get Supports (SHaGS)</title>
+  <meta name="description" content="SHaGS — Study Hard and Get Supports. Empowerment and holistic development in thriving communities across Education, Tourism, Health, and Environment in Tanga, Tanzania." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#f6f7f9;
+      --text:#1f2937;
+      --muted:#6b7280;
+      --brand:#0e9f6e; /* primary accent (green) */
+      --brand-2:#2563eb; /* education (blue) */
+      --brand-3:#f59e0b; /* tourism (yellow) */
+      --brand-4:#10b981; /* health (green) */
+      --brand-5:#ef4444; /* environment (red/orange) */
+      --white:#ffffff;
+      --shadow:0 10px 30px rgba(0,0,0,.08);
+      --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:var(--bg);}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+
+    /* Top bar */
+    .topbar{display:flex;gap:14px;justify-content:flex-end;align-items:center;padding:.5rem 1rem;font-size:.9rem;color:var(--muted)}
+    .topbar .dot{width:6px;height:6px;border-radius:50%;background:var(--brand)}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;background:transparent}
+    .navwrap{max-width:1100px;margin:0 auto;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+    .logo{font-weight:800;letter-spacing:.5px}
+    .logo span{color:var(--brand)}
+    nav{background:var(--white);border-radius:999px;box-shadow:var(--shadow);padding:10px 14px}
+    .menu{display:flex;gap:14px;align-items:center}
+    .menu a{padding:10px 14px;border-radius:999px;font-weight:600;color:#374151}
+    .menu a.active,.menu a:hover{background:#f1f5f9}
+    .nav-actions{display:flex;gap:10px}
+    .btn{display:inline-flex;align-items:center;gap:8px;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+    .btn-primary{background:var(--brand);color:#fff}
+    .btn-outline{background:transparent;border:2px solid #e5e7eb;color:#111827}
+    .hamburger{display:none;background:var(--white);border:none;border-radius:12px;box-shadow:var(--shadow);padding:10px}
+
+    /* Hero */
+    .hero{background:#e5e7eb;position:relative}
+    .hero-inner{max-width:1100px;margin:0 auto;padding:48px 18px 26px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+    .hero h1{font-size:44px;line-height:1.05;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 20px}
+    .cta{display:flex;gap:12px;flex-wrap:wrap}
+    .tag{display:inline-block;background:#111827;color:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;margin-bottom:10px}
+    .hero-card{position:relative}
+    .hero-img{aspect-ratio:4/5;background:#d1d5db;border-radius:28px;box-shadow:var(--shadow);overflow:hidden;background-image:url('https://images.unsplash.com/photo-1588072432836-e10032774350?q=80&w=1200&auto=format&fit=crop');background-size:cover;background-position:center}
+    .bubble{position:absolute;right:-10px;bottom:-10px;background:var(--white);border-radius:18px;padding:12px 16px;box-shadow:var(--shadow);font-weight:700}
+
+    /* Section base */
+    section{padding:64px 18px}
+    .container{max-width:1100px;margin:0 auto}
+    .section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:22px}
+    .section-head h2{margin:0;font-size:32px}
+    .section-head p{margin:6px 0 0;color:var(--muted)}
+
+    /* Focus Areas */
+    .areas{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .area{border-radius:22px;color:#111827;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+    .area-top{height:8px}
+    .area-body{padding:18px}
+    .area h3{margin:6px 0 6px}
+    .area p{margin:0;color:var(--muted)}
+
+    /* About */
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+    .about .card{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px}
+    .kv{display:grid;grid-template-columns:120px 1fr;gap:6px;margin:8px 0}
+    .kv .k{color:var(--muted)}
+
+    /* Projects */
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:18px}
+    .pill{display:inline-block;border-radius:999px;background:#f3f4f6;padding:6px 10px;font-size:.8rem;margin-bottom:8px}
+
+    /* Get Involved */
+    .involved{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .form input,.form textarea{width:100%;padding:12px 14px;border-radius:12px;border:1.5px solid #e5e7eb;margin:6px 0;background:#fff}
+    .form textarea{min-height:120px;resize:vertical}
+
+    /* Footer */
+    footer{background:#111827;color:#cbd5e1}
+    .footer-inner{max-width:1100px;margin:0 auto;padding:34px 18px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+    .foot-col h4{margin:0 0 10px;color:#fff}
+    .copyright{border-top:1px solid #334155;padding:16px 18px;text-align:center;font-size:.9rem;color:#94a3b8}
+
+    /* Responsive */
+    @media (max-width:1000px){
+      .areas{grid-template-columns:repeat(2,1fr)}
+      .cards{grid-template-columns:repeat(2,1fr)}
+      .about{grid-template-columns:1fr}
+      .involved{grid-template-columns:1fr}
+      .hero-inner{grid-template-columns:1fr}
+      nav{display:none}
+      .hamburger{display:inline-flex}
+    }
+    @media (max-width:620px){
+      .areas{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr}
+      .hero h1{font-size:34px}
+    }
+
+    /* Mobile menu */
+    .mobile-menu{position:fixed;inset:0 0 auto 0;top:64px;background:#fff;box-shadow:var(--shadow);border-radius:22px;margin:0 12px;padding:12px;display:none}
+    .mobile-menu a{display:block;padding:12px 14px;border-radius:12px}
+    .mobile-menu a:hover{background:#f3f4f6}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <span>Sunday–Friday: 8:00–16:00</span>
+    <span class="dot"></span>
+    <span>Saturday: Closed</span>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="navwrap">
+      <div class="logo">SHaGS <span>• NGO</span></div>
+      <nav aria-label="Primary">
+        <div class="menu">
+          <a class="active" href="#home">Home</a>
+          <a href="#about">About</a>
+          <a href="#areas">Focus Areas</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline" href="#contact">Volunteer</a>
+        <a class="btn btn-primary" href="#donate">Donate</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#areas">Focus Areas</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home" aria-label="Hero">
+    <div class="hero-inner">
+      <div>
+        <span class="tag">Study Hard and Get Supports (SHaGS)</span>
+        <h1>Bring Hope, Skills, and Support to Tanzania Communities</h1>
+        <p>Empowerment and holistic development in thriving communities.</p>
+        <div class="cta">
+          <a href="#areas" class="btn btn-primary">Explore Our Focus</a>
+          <a href="#about" class="btn btn-outline">Learn More</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-img" role="img" aria-label="Community support image"></div>
+        <div class="bubble">No quarrels, never complain — we step forward.</div>
+      </div> class="bubble">
+    </div>
+  </section>
+
+  <!-- Focus Areas -->
+  <section id="areas">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Our Focus Areas</h2>
+          <p>Where we invest our time, energy, and resources.</p>
+        </div>
+      </div>
+      <div class="areas">
+        <article class="area" style="--c:var(--brand-2)">
+          <div class="area-top" style="background:var(--brand-2)"></div>
+          <div class="area-body">
+            <h3>Education</h3>
+            <p>Scholar support, tutoring, digital literacy, and community learning hubs.</p>
+          </div>
+        </article>
+        <article class="area">
+          <div class="area-top" style="background:var(--brand-3)"></div>
+          <div class="area-body">
+            <h3>Tourism</h3>
+            <p>Sustainable tourism initiatives highlighting Tanga’s culture and heritage.</p>
+          </div>
+        </article>
+        <article class="area">
+          <div class="area-top" style="background:var(--brand-4)"></div>
+          <div class="area-body">
+            <h3>Health</h3>
+            <p>Community health outreach, wellness education, and access to services.</p>
+          </div>
+        </article>
+        <article class="area">
+          <div class="area-top" style="background:var(--brand-5)"></div>
+          <div class="area-body">
+            <h3>Environment</h3>
+            <p>Conservation programs, clean-ups, and climate-awareness activities.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="container about">
+      <div class="card">
+        <h2>About SHaGS</h2>
+        <p>Study Hard and Get Supports (SHaGS) is a nonprofit organization based in Tanga, Tanzania, dedicated to empowering communities through education, sustainable tourism, health, and environmental conservation.</p>
+        <div class="kv"><div class="k">Vision</div><div class="v">Empowerment and holistic development in thriving communities.</div></div>
+        <div class="kv"><div class="k">Mission</div><div class="v">Promote education, sustainable tourism, health and well‑being with environment conservation.</div></div>
+        <div class="kv"><div class="k">Motto</div><div class="v">No quarrels and never complain, we step forward.</div></div>
+      </div>
+      <div class="card">
+        <h3>Contact & Address</h3>
+        <div class="kv"><div class="k">Address</div><div class="v">P.O. BOX 169, Tanga</div></div>
+        <div class="kv"><div class="k">Location</div><div class="v">Masiwani Street, Majengo Ward, Tanga — Tanzania</div></div>
+        <div class="kv"><div class="k">Email</div><div class="v"><a href="mailto:info@shags.org">info@shags.org</a> (placeholder)</div></div>
+        <div class="kv"><div class="k">Phone</div><div class="v"><a href="tel:+255700000000">+255 700 000 000</a> (placeholder)</div></div>
+        <div class="kv"><div class="k">Hours</div><div class="v">Sun–Fri 08:00–16:00, Sat Closed</div></div>
+        <div class="kv"><div class="k">Map</div><div class="v">Embed Google Map here later</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Programs & Projects</h2>
+          <p>Recent initiatives by SHaGS. Replace images and text with your real projects.</p>
+        </div>
+        <a class="btn btn-outline" href="#contact">Partner with us</a>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <span class="pill">Education</span>
+          <h3>Community Learning Hub</h3>
+          <p>Setting up a safe study space with books, internet, and weekly mentorship in Majengo Ward.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Health</span>
+          <h3>Well‑Being Campaign</h3>
+          <p>Workshops on nutrition, hygiene, and mental wellness for teens and caregivers.</p>
+        </article>
+        <article class="card">
+          <span class="pill">Environment</span>
+          <h3>Clean Coastline Drive</h3>
+          <p>Monthly shoreline clean‑ups and tree‑planting in Tanga Bay with local schools.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Get involved / Contact -->
+  <section id="contact">
+    <div class="container involved">
+      <div class="card" id="donate">
+        <h2>Get Involved</h2>
+        <p>Support SHaGS through volunteering, donations, or partnerships. Every contribution helps our communities step forward.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#">Donate Online</a>
+          <a class="btn btn-outline" href="mailto:partners@shags.org">Become a Partner</a>
+        </div>
+        <ul>
+          <li>Volunteer in tutoring, health outreach, or clean‑ups</li>
+          <li>Provide supplies: books, sanitation kits, seedlings</li>
+          <li>Sponsor a project or event</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Quick Contact</h3>
+        <form class="form" id="contactForm">
+          <input type="text" name="name" placeholder="Your Name" required>
+          <input type="email" name="email" placeholder="Your Email" required>
+          <textarea name="message" placeholder="Your Message" required></textarea>
+          <button class="btn btn-primary" type="submit">Send Message</button>
+          <p id="formNote" class="muted" style="color:var(--muted);font-size:.9rem;margin-top:8px">This demo sends to your email app.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="foot-col">
+        <h4>SHaGS — Study Hard and Get Supports</h4>
+        <p>Empowerment and holistic development in thriving communities across Education, Tourism, Health, and Environment.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Address</h4>
+        <p>P.O. BOX 169, Tanga<br>Masiwani Street, Majengo Ward, Tanga — Tanzania</p>
+      </div>
+    </div>
+    <div class="copyright">© <span id="year"></span> SHaGS. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Smooth scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const href=a.getAttribute('href');
+        if(href && href.length>1){
+          const el=document.querySelector(href);
+          if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'});}
+        }
+      })
+    })
+
+    // Mobile menu toggle
+    const hamburger=document.getElementById('hamburger');
+    const mobileMenu=document.getElementById('mobileMenu');
+    if(hamburger){
+      hamburger.addEventListener('click',()=>{
+        const shown=mobileMenu.style.display==='block';
+        mobileMenu.style.display= shown? 'none':'block';
+      })
+    }
+
+    // Simple form handler -> open mailto
+    const form=document.getElementById('contactForm');
+    form?.addEventListener('submit',e=>{
+      e.preventDefault();
+      const data=new FormData(form);
+      const name=data.get('name');
+      const email=data.get('email');
+      const message=data.get('message');
+      const subject=encodeURIComponent('SHaGS Contact from '+name);
+      const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href=`mailto:info@shags.org?subject=${subject}&body=${body}`;
+    });
+
+    // Year
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
